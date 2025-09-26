@@ -1,0 +1,85 @@
+Metadata-Version: 2.4
+Name: convert-duoi-img
+Version: 0.1.0
+Summary: A friendly CLI for converting image files to a different extension.
+Author: Chill
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: pillow>=10.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+Dynamic: license-file
+
+# convert-duoi-img
+
+Công cụ dòng lệnh nhỏ gọn giúp bạn đổi đuôi (định dạng) ảnh một cách nhanh chóng. Dùng Python + Pillow để đảm bảo hỗ trợ nhiều định dạng phổ biến.
+
+## ✨ Tính năng chính
+
+- Đổi đuôi một ảnh hoặc cả thư mục.
+- Hỗ trợ đệ quy qua các thư mục con.
+- Tuỳ chọn thư mục đầu ra riêng, ghi đè file, đặt chất lượng cho JPEG/WEBP.
+- Cảnh báo rõ ràng nếu file không hỗ trợ hoặc đã tồn tại.
+
+## 🚀 Cài đặt
+
+Yêu cầu Python >= 3.9.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Trên Windows dùng: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Hoặc nếu bạn thích `pip install .` để cài đặt như một gói:
+
+```bash
+pip install .
+```
+
+Sau khi cài đặt theo cách này, bạn sẽ có lệnh `convert-duoi-img` sẵn sàng trên PATH.
+
+## 🛠️ Cách dùng
+
+Đổi một file PNG thành JPG:
+
+```bash
+python -m convert_duoi_img /path/to/image.png --to jpg
+```
+
+Đổi toàn bộ ảnh trong thư mục sang WEBP, kết quả để trong thư mục `dist/`:
+
+```bash
+python -m convert_duoi_img ./photos --to webp --output dist
+```
+
+Chạy đệ quy qua các thư mục con và chỉ xử lý ảnh PNG và JPG:
+
+```bash
+python -m convert_duoi_img ./album --to webp --recursive --include png jpg
+```
+
+Tham khảo trợ giúp đầy đủ:
+
+```bash
+python -m convert_duoi_img --help
+```
+
+## 🧪 Phát triển & kiểm thử
+
+Cài thêm phụ thuộc phát triển:
+
+```bash
+pip install -e .[dev]
+```
+
+Chạy toàn bộ test:
+
+```bash
+pytest
+```
+
+## 📄 Giấy phép
+
+Dự án phát hành dưới giấy phép MIT (xem trong tệp `LICENSE` nếu cần).
